@@ -1,0 +1,164 @@
+/* NotebookLM+ Tag Styles */
+
+/* Tag chips row below source title */
+.nblm-tags-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 2px 0 0 0;
+  min-height: 0;
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  width: 100%;
+}
+
+/* Ensure title column is above the stretched button overlay */
+.single-source-container .source-title-column {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* Prevent the stretched button from capturing clicks over our tag area */
+.single-source-container .source-stretched-button {
+  z-index: 1;
+}
+
+/* Individual tag chip */
+.nblm-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  max-width: 120px;
+  cursor: default;
+}
+
+.nblm-tag-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nblm-tag-chip-remove {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.nblm-tag-chip:hover .nblm-tag-chip-remove {
+  display: block;
+}
+
+.nblm-tag-chip-remove:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Add tag button */
+.nblm-tag-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px dashed var(--nblm-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--nblm-text-muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.nblm-tag-add-btn:hover {
+  border-color: var(--nblm-accent);
+  color: var(--nblm-accent);
+  background: var(--nblm-surface-active);
+}
+
+/* Inline tag input (appears when clicking +) */
+.nblm-tag-input-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 10000;
+}
+
+.nblm-tag-input {
+  width: 100px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--nblm-border-focus);
+  border-radius: 10px;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-size: 10px;
+  color: var(--nblm-text-primary);
+  outline: none;
+  background: var(--nblm-surface);
+}
+
+/* Auto-complete dropdown — fixed to body, not clipped by scroll containers */
+.nblm-tag-autocomplete {
+  position: fixed;
+  min-width: 160px;
+  max-height: 160px;
+  overflow-y: auto;
+  background-color: var(--nblm-surface);
+  border: 1px solid var(--nblm-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px var(--nblm-shadow-strong);
+  z-index: 10000;
+}
+
+.nblm-tag-autocomplete-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-size: 12px;
+  color: var(--nblm-text-primary);
+  cursor: pointer;
+  background: var(--nblm-surface);
+}
+
+.nblm-tag-autocomplete-item:hover,
+.nblm-tag-autocomplete-item.active {
+  background: var(--nblm-surface-hover);
+}
+
+.nblm-tag-autocomplete-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.nblm-tag-autocomplete-create {
+  color: var(--nblm-accent);
+  font-style: normal;
+  font-weight: 500;
+  border-top: 1px solid var(--nblm-border);
+  padding: 8px 10px;
+}

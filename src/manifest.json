@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "NotebookLM+",
+  "version": "0.1.0",
+  "description": "Enhanced source management for NotebookLM — search, tags, sort, and bulk operations.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://notebooklm.google.com/*"],
+      "js": ["content/observer.js", "utils/dom.js", "utils/i18n.js", "storage/store.js", "content/tags.js", "content/tag-manager.js", "content/search.js", "content/index.js"],
+      "css": ["content/search.css", "content/tags.css", "content/tag-manager.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
